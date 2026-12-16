@@ -12,10 +12,10 @@ Con permiso de lectura sobre los repositorios y las identidades acordadas, guard
 }
 ```
 
-Desde la carpeta de la skill, ejecuta con Python 3.9 o superior, Git y datos de zona horaria disponibles.
+Sustituye `SKILL` por la ruta absoluta de la carpeta de la skill y ejecuta con Python 3.9 o superior, Git y datos de zona horaria disponibles.
 
 ```sh
-python3 scripts/activity.py /ruta/privada/config.json /ruta/privada/actividad.json
+python3 "SKILL/scripts/activity.py" /ruta/privada/config.json /ruta/privada/actividad.json
 ```
 
 El programa lee el historial local de HEAD, ramas y referencias remotas presentes. No hace fetch. Usa fecha de autor, límites inclusivos y coincidencia exacta del correo salvo mayúsculas. Incluye merges. Cuenta un SHA una vez en todo el inventario y lo asigna al primer proyecto que lo contiene. Revisa shared_already_counted cuando una plantilla o fork tenga historia común. Revisa shallow_history y la cobertura de ramas antes de llamar anual al dato. Los meses fuera del intervalo quedan nulos. No envíes archivos de configuración ni datos de autor al renderer.
@@ -30,4 +30,5 @@ Incluye nombre canónico, alias, periodo, fuente, inclusión, estado, problema, 
 - **Dinero.** Volumen procesado, ventas, comisiones, pagos por desarrollo, premios, grants y gastos son categorías diferentes. Separa prueba de operación real. No cuentes dos veces ingresos indirectos ni una suscripción anual y su equivalente mensual. Indica si son pagos personales o del producto, la moneda y el periodo.
 - **Horas.** Prioriza la estimación revisada por la persona. Si se usan eventos, agrupa intervalos de actividad humana, une solapes y reparte el tiempo simultáneo entre proyectos. Como referencia, compara ventanas centradas de 10, 20 y 30 minutos. Separa tiempo ahorrado, tiempo autónomo y tiempo trabajado. Reemplaza una estimación corregida en vez de sumarla.
 - **IA.** Usa exportaciones o metadatos autorizados, sin copiar conversaciones ni credenciales. Verifica las definiciones de cada contador. Deduplica eventos y bifurcaciones, convierte acumulados en incrementos y revisa reinicios. Evita sumar caché y razonamiento dos veces. Muestra cobertura real. No conviertas tokens en factura ni repartas gastos entre proyectos sin una base explícita.
+- **Tokens de Claude Code.** Solo con permiso explícito, lee los registros `~/.claude/projects/**/*.jsonl`, incluidos los de subagentes. Toma únicamente `timestamp`, `cwd`, `message.id`, `message.model` y `message.usage` de las entradas `assistant`, nunca el texto. Una misma respuesta suele ocupar varias líneas con el mismo `message.id`, así que cuenta cada id una sola vez con su última línea. Presenta por separado entrada, salida, escritura de caché y lectura de caché. Claude Code borra registros antiguos (30 días por defecto, según `cleanupPeriodDays`), por lo que casi nunca cubren un año. Indica la fecha del registro más antiguo y no extrapoles.
 - **Control.** Calcula antes de redondear. Comprueba sumas por mes, herramienta y proyecto. Distingue un año parcial, muestras incompletas y cifras declaradas. No conviertas los ejemplos en datos reales.
