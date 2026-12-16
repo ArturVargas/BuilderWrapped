@@ -2,11 +2,11 @@
 
 Usa Node.js 22 o compatible, @napi-rs/canvas 0.1.100 y FFmpeg con libx264 para el MP4. El HTML y los PNG no requieren FFmpeg. Los archivos WOFF2 y sus licencias están en assets. Renderiza localmente.
 
-Ejecuta desde la carpeta de la skill con un destino nuevo bajo el espacio de trabajo. Si la biblioteca gráfica ya está disponible, omite la instalación. Si falta, ejecuta `npm ci --ignore-scripts --no-audit --no-fund` en la carpeta instalada. Si es de solo lectura, copia la skill en un directorio de trabajo privado y ejecuta los comandos desde allí.
+Sustituye `SKILL` por la ruta absoluta de la carpeta de la skill y usa un destino nuevo bajo el espacio de trabajo. Si la biblioteca gráfica ya está disponible, omite la instalación. Si falta, ejecuta `npm ci --ignore-scripts --no-audit --no-fund` en la carpeta instalada. Si es de solo lectura, copia la skill en un directorio de trabajo privado y ejecuta los comandos desde allí.
 
 ```sh
-node scripts/render.cjs /ruta/guion.json /ruta/prueba proof
-node scripts/render.cjs /ruta/guion.json /ruta/entrega all
+node "SKILL/scripts/render.cjs" /ruta/guion.json /ruta/prueba proof
+node "SKILL/scripts/render.cjs" /ruta/guion.json /ruta/entrega all
 ```
 
 Modos disponibles
@@ -17,7 +17,7 @@ Modos disponibles
 - `video` genera wrapped.mp4 a 1080 × 1920, 30 fps, H.264, yuv420p, sin audio y con inicio rápido.
 - `all` combina story y video. Cada modo incluye timeline.json con los intervalos en fotogramas.
 
-El render puede tardar varios minutos. Mantén la sesión activa hasta que termine. Si FFmpeg falla conserva el guion y renderiza en otro destino vacío. Si desearan más interactividad como búsqueda por proyecto, usa una copia de la plantilla HTML y solo los campos públicos de la base.
+El render del video puede tardar varios minutos (como referencia, 72 segundos para un video de 23 en un Mac). En Claude Code ejecuta `video` y `all` en segundo plano, porque un comando normal se corta a los 2 minutos por defecto, y espera el aviso de término antes de revisar el MP4. En otros agentes mantén la sesión activa hasta que termine. Si FFmpeg falla conserva el guion y renderiza en otro destino vacío. Si desearan más interactividad como búsqueda por proyecto, usa una copia de la plantilla HTML y solo los campos públicos de la base.
 
 ## Guion
 

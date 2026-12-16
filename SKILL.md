@@ -1,11 +1,20 @@
 ---
 name: builder-wrapped
-description: Crea un Builder Wrapped o resumen de proyectos de un periodo a partir de Git, métricas de IA y entrevistas. Produce una selección verificable, historia HTML, tarjeta PNG y video vertical para Reels o TikTok. También sirve para actualizar un recap existente o convertirlo en video.
+description: Crea un Builder Wrapped o resumen de proyectos de un periodo a partir de Git, métricas de IA y entrevistas. Produce una selección verificable, historia HTML, tarjeta PNG y video vertical para Reels o TikTok. También sirve para actualizar un recap existente o convertirlo en video. Úsala cuando pidan su wrapped, su año como builder, un resumen anual de proyectos, a builder wrapped or a year in review of their projects.
 ---
 
 # Builder Wrapped
 
 Trabaja en el idioma de la persona. El generador incluye textos de interfaz en español e inglés. Si ya existe un inventario o una historia aprobada, parte de ese contenido y de las correcciones más recientes. Adapta las salidas al encargo.
+
+## Rutas y ejecución
+
+La skill funciona en Claude Code y en Codex. Su carpeta es la que contiene este SKILL.md (Claude Code la muestra como directorio base al cargarla) y suele ser distinta del directorio de trabajo de la persona.
+
+- Ejecuta los scripts con la ruta absoluta de la skill y pasa rutas absolutas para el guion y las salidas, que van en el directorio privado del encargo. No escribas datos de la persona dentro de la carpeta de la skill.
+- Antes del primer render comprueba que exista `node_modules/@napi-rs/canvas` en la carpeta de la skill. Si falta, sigue la instalación de [references/render.md](references/render.md).
+- Genera el video en segundo plano. Tarda varias veces su duración y puede superar el límite de tiempo de un comando normal. `proof`, `story` y `card` terminan en segundos.
+- Revisa las pruebas abriendo los JPG con la herramienta de lectura de imágenes, no solo comprobando que existan.
 
 ## De la evidencia a la historia
 
