@@ -1,0 +1,15 @@
+{
+  "name": "builder-wrapped",
+  "version": "1.0.0",
+  "description": "Crea una historia, una tarjeta y un video vertical a partir de tus proyectos.",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "demo": "node scripts/render.cjs references/example.json demo story",
+    "video": "node scripts/render.cjs references/example.json demo/video video"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Builder Wrapped"
+  short_description: "Convierte tus proyectos en una historia y un video vertical"
+  default_prompt: "Usa $builder-wrapped para crear mi resumen anual de proyectos, con una historia interactiva y un video vertical para redes."

@@ -1,0 +1,27 @@
+# Local builds, private inputs and exports
+node_modules/
+.DS_Store
+.env*
+*.log
+*.csv
+*.tsv
+*.json
+*.jsonl
+*.xlsx
+*.html
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.zip
+*.pem
+*.key
+__pycache__/
+private/
+demo/
+output/
+outputs/
+!package.json
+!package-lock.json
+!references/example.json
+!docs/preview.jpg

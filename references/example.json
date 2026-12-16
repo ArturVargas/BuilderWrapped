@@ -1,0 +1,101 @@
+{
+  "language": "es",
+  "creator": "Alex Demo",
+  "year": "2025",
+  "period": "Ene — dic 2025",
+  "intro": "3 proyectos de ejemplo",
+  "intro2": "Un año aprendiendo en público",
+  "groups": [
+    {
+      "title": [
+        "Mis tres",
+        "proyectos"
+      ],
+      "projects": [
+        [
+          "Orilla",
+          "Un mapa de playas accesibles"
+        ],
+        [
+          "Lumbre",
+          "Recetas para cocinar en equipo"
+        ],
+        [
+          "Pausa",
+          "Un reloj para leer sin distracciones"
+        ]
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "months",
+      "value": 120,
+      "unit": "commits",
+      "series": [
+        6,
+        3,
+        7,
+        8,
+        10,
+        18,
+        7,
+        8,
+        16,
+        11,
+        11,
+        15
+      ],
+      "headline": "Junio fue mi mejor mes.",
+      "caption": "Trabajé en tres proyectos.",
+      "note": "18 commits en junio"
+    },
+    {
+      "kind": "rank",
+      "value": 140,
+      "unit": "horas estimadas",
+      "headline": "Mi tiempo por proyecto",
+      "rows": [
+        [
+          "Orilla",
+          74
+        ],
+        [
+          "Lumbre",
+          41
+        ],
+        [
+          "Pausa",
+          25
+        ]
+      ],
+      "suffix": " h"
+    },
+    {
+      "kind": "summary",
+      "title": [
+        "Así fue",
+        "mi año."
+      ],
+      "rows": [
+        [
+          "Proyectos",
+          "3"
+        ],
+        [
+          "Commits",
+          "120"
+        ],
+        [
+          "Horas estimadas",
+          "140"
+        ],
+        [
+          "Ideas pendientes",
+          "2"
+        ]
+      ],
+      "note": "Builder Wrapped 2025"
+    }
+  ]
+}
